@@ -2,7 +2,7 @@
 // - App files (JS/CSS/icons): cache first
 // - Pages and data (GET /api): network first, fall back to the last saved copy when offline
 // - Adding/editing/deleting needs internet
-const VERSION = 'mw-v1';
+const VERSION = 'mw-v2';
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const PRECACHE = ['/', '/offline.html', '/icons/icon-192.png', '/icons/icon-512.png'];

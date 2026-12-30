@@ -1,31 +1,36 @@
 # Marketing Wallet
 
-A simple wallet for a marketing business, organised **project by project** (one project per client).
+A simple wallet for a marketing business, organised **project by project, month by month**.
 Built with **Next.js (App Router)** and **MongoDB** (Mongoose). No login.
 
-## What you can track in each project
+## How it is organised
 
-| Tab | Columns |
-| --- | --- |
-| **Posts** | Name, date, editor, editor payment, editor paid? (Yes/No), price charged to client, boosting cost |
-| **Videos** | Same as posts |
-| **Expenses** | Date, category (Internet, AI Tools, Software, Transport, Other), description, amount |
-| **Client payments** | Date, for (Maintenance, Boosting, Post Editing, Video Editing, Other), amount, note |
+```
+Total  =  management cost of all projects
+  └─ Project / month        e.g. Dharana / Dec 2026
+       ├─ Payment             money received from the client
+       ├─ Ad cost             boosting only
+       ├─ Post creating cost  making posts and videos
+       └─ Management cost     decided by us = our income → goes to Total
+```
 
-Each project also has a monthly **maintaining fee** (the agreed amount), status and notes.
+- **Total income** = management cost of every project
+- **Client should pay** = management cost + ad cost + post creating cost
+- **Client still owes** = client should pay − payments
 
-### How the numbers are worked out
+Ad cost and post creating cost are spent for the client with no profit, so they never change the total.
+Create one project per client per month.
 
-- **Total received** = all client payments
-- **To bill for work** = post prices + video prices + boosting cost (boosting is charged to the client at cost)
-- **Client still owes** = to bill for work − client payments that are not "Maintenance"
-- **Costs** = editor payments + boosting cost + expenses
-- **Profit** = total received − costs
-- **Unpaid to editors** = editor payments on posts/videos marked "No"
+## Clear data from the old version
 
-Click the Yes/No badge in a table to flip an editor's paid status.
+This version keeps its data in a new collection (`month_projects`), so it starts empty.
+To delete what the old version saved (`projects`), run:
 
-The home page shows every project and the totals across all projects.
+```bash
+npm run reset-old-data
+```
+
+It saves a copy in `backups/` and asks before deleting.
 
 ## Setup
 
@@ -63,15 +68,15 @@ Notes:
 
 ```
 app/
-  page.js                      # Wallet overview (all projects)
-  projects/[id]/page.js        # One project: summary + Posts / Videos / Expenses / Client payments
+  page.js                      # Total + projects by month
+  projects/[id]/page.js        # One project / month: Payment, Ad cost, Post creating cost, Management cost
   api/projects/...             # REST API (Next.js route handlers)
-components/                    # EntryTable, ProjectForm, StatCard, PwaRegister
+components/                    # EntryTable, ManagementPanel, ProjectForm, StatCard, PwaRegister
 app/manifest.js                # PWA manifest
 public/sw.js                   # service worker (offline cache)
 public/icons/                  # app icons
 lib/                           # MongoDB connection, field config, summary maths, formatting
-models/Project.js              # Mongoose model (posts, videos, expenses, payments stored inside the project)
+models/Project.js              # Mongoose model (payments, ad costs, post costs stored inside the project)
 ```
 
 ## API
@@ -80,7 +85,7 @@ models/Project.js              # Mongoose model (posts, videos, expenses, paymen
 | --- | --- | --- |
 | GET / POST | `/api/projects` | list / create projects |
 | GET / PATCH / DELETE | `/api/projects/:id` | read / update / delete a project |
-| POST | `/api/projects/:id/:section` | add an entry (`posts`, `videos`, `expenses`, `payments`) |
+| POST | `/api/projects/:id/:section` | add an entry (`payments`, `adCosts`, `postCosts`) |
 | PATCH / DELETE | `/api/projects/:id/:section/:entryId` | update / delete an entry |
 
 > There is no login. If you deploy it so your phone can reach it, anyone with the link can see and change your data — keep the URL private, or add a simple password later.

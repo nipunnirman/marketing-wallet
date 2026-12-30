@@ -113,9 +113,6 @@ td input, td select { padding: 5px 7px; min-width: 90px; }
 button.badge { cursor: pointer; }
 .badge.yes { background: var(--green-soft); color: var(--green); }
 .badge.no { background: var(--amber-soft); color: var(--amber); }
-.badge.active { background: var(--green-soft); color: var(--green); }
-.badge.paused { background: var(--amber-soft); color: var(--amber); }
-.badge.completed { background: var(--primary-soft); color: var(--primary); }
 
 /* Project cards */
 .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
@@ -140,30 +137,24 @@ button.badge { cursor: pointer; }
 }
 .ios-hint .btn-link { color: #fff; font-size: 16px; }
 
-/* Monthly statement & payments */
-.badge.paid { background: var(--green-soft); color: var(--green); }
-.badge.partial { background: var(--amber-soft); color: var(--amber); }
-.badge.unpaid { background: var(--red-soft); color: var(--red); }
-.badge.advance { background: var(--primary-soft); color: var(--primary); }
-.only-mobile { display: none; }
-.paid-of-due { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+/* Total + project branches */
+.total-card { background: var(--primary); color: #fff; border-radius: var(--radius); padding: 20px 22px; margin-bottom: 12px; }
+.total-label { font-size: 13px; opacity: .9; }
+.total-value { font-size: 34px; font-weight: 700; line-height: 1.2; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.month-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 22px 0 10px; }
+.month-head h2 { margin: 0; }
+.month-head b { font-variant-numeric: tabular-nums; }
 
-.due-box { background: var(--bg); border-radius: 8px; padding: 10px 12px; margin-top: 14px; }
-.due-title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-.due-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.due-grid > div { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+.branches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.branch { text-align: left; white-space: normal; padding: 14px 16px; border-radius: var(--radius); display: flex; flex-direction: column; gap: 4px; }
+.branch-label { color: var(--muted); font-size: 13px; }
+.branch-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.branch-sub { color: var(--muted); font-size: 12px; }
+.branch.active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.branch.income { background: var(--primary-soft); }
+.branch.income .branch-value { color: var(--primary); }
 
-.split-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 16px 0 8px; flex-wrap: wrap; }
-.alloc-list { display: flex; flex-direction: column; gap: 8px; }
-.alloc-row { display: grid; grid-template-columns: minmax(120px, 200px) minmax(100px, 200px) auto; gap: 8px; align-items: center; }
-.split-status { margin-top: 10px; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 8px; }
-.split-status.ok { background: var(--green-soft); color: var(--green); }
-.split-status.left { background: var(--amber-soft); color: var(--amber); }
-.split-status.over { background: var(--red-soft); color: var(--red); }
-
-.chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.chip { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1px 8px; font-size: 12px; white-space: nowrap; }
-.chip.warn { background: var(--amber-soft); color: var(--amber); border-color: #f3dcb3; }
+.bill { display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 20px; }
 
 /* ---------- Phones & small tablets ---------- */
 @media (max-width: 720px) {
@@ -198,6 +189,10 @@ button.badge { cursor: pointer; }
   .btn-link { padding: 6px 8px; }
 
   .projects { grid-template-columns: 1fr; }
+  .branches { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .branch { padding: 12px; }
+  .branch-value { font-size: 17px; }
+  .total-value { font-size: 28px; }
 
   .tab { padding: 10px 12px; }
 
@@ -235,13 +230,8 @@ button.badge { cursor: pointer; }
   td input[type='checkbox'] { width: 20px; height: 20px; }
   .badge { padding: 4px 12px; font-size: 13px; }
 
-  .only-mobile { display: inline-block; margin-left: auto; }
   .hide-mobile { display: none !important; }
   td.primary-cell { gap: 10px; }
-  .due-grid { grid-template-columns: 1fr 1fr; }
-  .alloc-row { grid-template-columns: 1fr 1fr auto; }
-  td .chips { justify-content: flex-end; }
-  .paid-of-due { align-items: flex-end; }
 }
 
 @media (max-width: 360px) {

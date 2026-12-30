@@ -1,9 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { money, fmtDate, toInputDate } from '@/lib/format';
-
-const today = () => new Date().toISOString().slice(0, 10);
+import { money, fmtDate, toInputDate, today } from '@/lib/format';
 
 function emptyDraft(fields) {
   const d = {};
@@ -170,7 +168,7 @@ export default function EntryTable({ projectId, section, config, rows, onChange 
           </thead>
           <tbody>
             {sorted.length === 0 ? (
-              <tr><td colSpan={fields.length + 1} className="empty">No {config.label.toLowerCase()} yet.</td></tr>
+              <tr><td colSpan={fields.length + 1} className="empty">No {config.singular}s added yet.</td></tr>
             ) : (
               sorted.map((row) =>
                 editingId === row._id ? (

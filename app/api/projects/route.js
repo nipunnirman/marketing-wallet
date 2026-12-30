@@ -10,16 +10,12 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   try {
     await connectDB();
-    const projects = await Project.find().sort({ createdAt: -1 }).lean();
+    const projects = await Project.find().sort({ month: -1, createdAt: 1 }).lean();
     return Response.json(
       projects.map((p) => ({
         _id: p._id,
         name: p.name,
-        client: p.client,
-        status: p.status,
-        monthlyFee: p.monthlyFee,
-        startDate: p.startDate,
-        counts: { posts: (p.posts || []).length, videos: (p.videos || []).length },
+        month: p.month,
         summary: summarize(p),
       }))
     );
